@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  #timer {
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+</style>
+</head>
+<body>
+  <div id="timer">0:00:00</div>
+  <script>
+    const start = Date.now();
+    const el = document.getElementById('timer');
+    setInterval(() => {
+      const diff = Math.floor((Date.now() - start) / 1000);
+      const h = Math.floor(diff / 3600);
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${s}`;
+    }, 250);
+  </script>
+</body>
+</html>
